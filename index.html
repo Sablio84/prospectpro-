@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="ProspectPro - Organisez votre prospection commerciale.">
+  <title>ProspectPro – Gestion commerciale</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--navy:#172554;--blue:#2563eb;--bg:#f4f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--white:#fff;--green:#15803d;--amber:#b45309;--red:#b91c1c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+    aside{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+    .brand{font-size:23px;font-weight:800;letter-spacing:-.7px;padding:4px 10px}.brand span{color:#93c5fd}
+    .nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dbeafe;text-align:left;padding:12px;border-radius:10px;font-weight:600}
+    .nav button.active,.nav button:hover{background:#ffffff1c;color:white}.aside-note{margin-top:auto;color:#bfdbfe;font-size:12px;padding:10px}
+    main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+    h1{font-size:27px;margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650}
+    .btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.danger{color:var(--red)}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+    .card,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 2px 8px #0f172a08}
+    .metric-label{color:var(--muted);font-size:13px;font-weight:600}.metric{font-size:29px;font-weight:800;margin-top:5px}
+    .panel h2{font-size:17px;margin:0 0 15px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    input,select,textarea{border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);min-width:0}
+    input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+    .toolbar input{flex:1;min-width:190px}.toolbar select{min-width:155px}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+    th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}td{font-size:14px}
+    .pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700}
+    .pill.relance{background:#fff7ed;color:var(--amber)}.pill.signe{background:#f0fdf4;color:var(--green)}.pill.refuse{background:#fef2f2;color:var(--red)}
+    .small-btn{border:0;background:transparent;color:var(--blue);font-weight:700;padding:5px}.empty{text-align:center;color:var(--muted);padding:35px}
+    .view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field label{font-size:13px;font-weight:650;color:#475569}.field.full{grid-column:1/-1}
+    .form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.hidden{display:none!important}
+    .notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px}
+    .follow-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .follow-item:last-child{border:0}.muted{color:var(--muted);font-size:13px}
+    footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}aside{padding:12px 14px;gap:8px}.brand{padding:4px 8px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.aside-note{display:none}main{padding:18px 14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.top{align-items:flex-start;flex-direction:column}h1{font-size:24px}.cards{gap:9px}.card{padding:13px}.metric{font-size:25px}.grid2,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{width:100%}.actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">Prospect<span>Pro</span></div>
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="active" data-view="dashboard">▦ Tableau de bord</button>
+      <button data-view="prospects">♙ Mes prospects</button>
+      <button data-view="followups">◷ Mes relances</button>
+      <button data-view="import">⇧ Import / Export</button>
+    </nav>
+    <div class="aside-note">Votre espace de prospection<br>Version 1.0 – données locales</div>
+  </aside>
+
+  <main>
+    <section class="top">
+      <div><h1 id="pageTitle">Tableau de bord</h1><div class="sub">Pilotez vos contacts et vos prochaines actions commerciales.</div></div>
+      <div class="actions">
+        <button class="btn" id="exportTop">Exporter CSV</button>
+        <button class="btn primary" id="addTop">+ Nouveau prospect</button>
+      </div>
+    </section>
+
+    <section id="dashboard" class="view active">
+      <div class="notice"><strong>Bienvenue sur ProspectPro.</strong> Commencez par ajouter vos entreprises ou importer un fichier CSV. Vos données restent dans ce navigateur sur cet appareil.</div>
+      <div class="cards">
+        <div class="card"><div class="metric-label">Total prospects</div><div class="metric" id="mTotal">0</div></div>
+        <div class="card"><div class="metric-label">À contacter</div><div class="metric" id="mToContact">0</div></div>
+        <div class="card"><div class="metric-label">Relances prévues</div><div class="metric" id="mFollow">0</div></div>
+        <div class="card"><div class="metric-label">Clients signés</div><div class="metric" id="mSigned">0</div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h2>Derniers prospects ajoutés</h2><div id="recentList" class="muted">Aucun prospect pour le moment.</div></div>
+        <div class="panel"><h2>Prochaines relances</h2><div id="dashboardFollowups" class="muted">Aucune relance programmée.</div></div>
+      </div>
+    </section>
+
+    <section id="prospects" class="view">
+      <div class="panel">
+        <div class="toolbar">
+          <input id="search" placeholder="Rechercher une entreprise, ville, contact…" aria-label="Rechercher">
+          <select id="statusFilter" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option><option>À contacter</option><option>Contacté</option><option>Relance à faire</option><option>Intéressé</option><option>Client signé</option><option>Non intéressé</option>
+          </select>
+          <button class="btn primary" id="addList">+ Ajouter</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Entreprise</th><th>Contact</th><th>Ville</th><th>Téléphone / Email</th><th>Statut</th><th>Relance</th><th>Actions</th></tr></thead><tbody id="prospectRows"></tbody></table></div>
+        <div id="emptyProspects" class="empty">Aucun prospect. Ajoutez votre premier contact.</div>
+      </div>
+    </section>
+
+    <section id="followups" class="view">
+      <div class="panel"><h2>Relances à effectuer</h2><div id="followupList"></div></div>
+    </section>
+
+    <section id="import" class="view">
+      <div class="grid2">
+        <div class="panel">
+          <h2>Importer un fichier CSV</h2>
+          <p class="muted">Choisissez un fichier CSV avec une ligne d'en-têtes. Colonnes reconnues : entreprise, contact, email, téléphone, ville, secteur, statut, prochaine_relance, notes.</p>
+          <input type="file" id="csvFile" accept=".csv,text/csv">
+          <p id="importMessage" class="muted"></p>
+          <button class="btn" id="downloadTemplate">Télécharger un modèle CSV</button>
+        </div>
+        <div class="panel">
+          <h2>Exporter vos prospects</h2>
+          <p class="muted">Téléchargez toutes vos fiches au format CSV, lisible avec Excel, LibreOffice et Google Sheets.</p>
+          <button class="btn primary" id="exportButton">Exporter mes prospects</button>
+          <p class="muted">Conseil : effectuez régulièrement une sauvegarde de votre fichier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="editor" class="view">
+      <div class="panel">
+        <h2 id="editorTitle">Nouveau prospect</h2>
+        <form id="prospectForm">
+          <input type="hidden" id="recordId">
+          <div class="form-grid">
+            <div class="field"><label for="company">Entreprise *</label><input id="company" required maxlength="120"></div>
+            <div class="field"><label for="contact">Nom du contact</label><input id="contact" maxlength="120"></div>
+            <div class="field"><label for="email">Email</label><input id="email" type="email" maxlength="160"></div>
+            <div class="field"><label for="phone">Téléphone</label><input id="phone" maxlength="50"></div>
+            <div class="field"><label for="city">Ville</label><input id="city" maxlength="100"></div>
+            <div class="field"><label for="sector">Secteur d'activité</label><input id="sector" maxlength="100" placeholder="Ex. loisirs créatifs"></div>
+            <div class="field"><label for="status">Statut commercial</label><select id="status"><option>À contacter</option><option>Contacté</option><option>Relance à faire</option><option>Intéressé</option><option>Client signé</option><option>Non intéressé</option></select></div>
+            <div class="field"><label for="nextDate">Prochaine relance</label><input id="nextDate" type="date"></div>
+            <div class="field full"><label for="notes">Notes / historique</label><textarea id="notes" rows="3" maxlength="2000" placeholder="Compte-rendu d'appel, besoin identifié, prochaine action…"></textarea></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn" id="cancelEdit">Annuler</button><button class="btn primary" type="submit">Enregistrer le prospect</button></div>
+        </form>
+      </div>
+    </section>
+    <footer>ProspectPro · Version 1.0 · Prototype local — ne saisissez pas de données sensibles.</footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  const KEY = 'prospectpro_v1_records';
+  const $ = id => document.getElementById(id);
+  let records = load();
+  const fields = ['company','contact','email','phone','city','sector','status','nextDate','notes'];
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+  function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+  function uid(){return (crypto.randomUUID ? crypto.randomUUID() : Date.now()+'-'+Math.random().toString(16).slice(2))}
+  function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function statusClass(s){return s==='Client signé'?'signe':s==='Relance à faire'?'relance':s==='Non intéressé'?'refuse':''}
+  function show(view){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    $(view).classList.add('active');
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+    $('pageTitle').textContent=({dashboard:'Tableau de bord',prospects:'Mes prospects',followups:'Mes relances',import:'Import / Export',editor:'Fiche prospect'})[view]||'ProspectPro';
+  }
+  function openEditor(record){
+    $('prospectForm').reset();$('recordId').value=record?.id||'';
+    $('editorTitle').textContent=record?'Modifier le prospect':'Nouveau prospect';
+    fields.forEach(f=>$(f).value=record?.[f]|| (f==='status'?'À contacter':''));
+    show('editor');
+  }
+  function dateLabel(d){if(!d)return '—';const dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('fr-FR')}
+  function render(){
+    $('mTotal').textContent=records.length;
+    $('mToContact').textContent=records.filter(r=>r.status==='À contacter').length;
+    $('mFollow').textContent=records.filter(r=>r.nextDate && r.status!=='Client signé' && r.status!=='Non intéressé').length;
+    $('mSigned').textContent=records.filter(r=>r.status==='Client signé').length;
+    const recent=[...records].slice(-5).reverse();
+    $('recentList').innerHTML=recent.length?recent.map(r=>`<div class="follow-item"><div><strong>${esc(r.company)}</strong><div class="muted">${esc(r.city||'Ville non renseignée')}</div></div><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span></div>`).join(''):'Aucun prospect pour le moment.';
+    const upcoming=records.filter(r=>r.nextDate && r.status!=='Client signé' && r.status!=='Non intéressé').sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,5);
+    $('dashboardFollowups').innerHTML=upcoming.length?upcoming.map(r=>`<div class="follow-item"><div><strong>${esc(r.company)}</strong><div class="muted">${dateLabel(r.nextDate)}</div></div><button class="small-btn" data-edit="${esc(r.id)}">Ouvrir</button></div>`).join(''):'Aucune relance programmée.';
+    renderRows();renderFollowups();
+  }
+  function renderRows(){
+    const q=$('search').value.toLowerCase(),st=$('statusFilter').value;
+    const list=records.filter(r=>(!st||r.status===st)&&[r.company,r.contact,r.city,r.email,r.phone,r.sector].join(' ').toLowerCase().includes(q));
+    $('prospectRows').innerHTML=list.map(r=>`<tr><td><strong>${esc(r.company)}</strong><div class="muted">${esc(r.sector||'')}</div></td><td>${esc(r.contact||'—')}</td><td>${esc(r.city||'—')}</td><td>${esc(r.phone||'—')}<div class="muted">${esc(r.email||'')}</div></td><td><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span></td><td>${dateLabel(r.nextDate)}</td><td><button class="small-btn" data-edit="${esc(r.id)}">Modifier</button><button class="small-btn" data-delete="${esc(r.id)}">Supprimer</button></td></tr>`).join('');
+    $('emptyProspects').classList.toggle('hidden',list.length>0);
+  }
+  function renderFollowups(){
+    const list=records.filter(r=>r.nextDate&&r.status!=='Client signé'&&r.status!=='Non intéressé').sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+    $('followupList').innerHTML=list.length?list.map(r=>`<div class="follow-item"><div><strong>${esc(r.company)}</strong><div class="muted">${esc(r.contact||'')} · ${esc(r.phone||r.email||'')}</div><div class="muted">Échéance : ${dateLabel(r.nextDate)}</div></div><button class="btn" data-edit="${esc(r.id)}">Modifier</button></div>`).join(''):'<div class="empty">Aucune relance programmée.</div>';
+  }
+  function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+  function download(name,content,type='text/csv;charset=utf-8'){
+    const blob=new Blob(['\ufeff'+content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+  }
+  function exportCSV(){
+    const headers=['entreprise','contact','email','telephone','ville','secteur','statut','prochaine_relance','notes'];
+    const rows=records.map(r=>[r.company,r.contact,r.email,r.phone,r.city,r.sector,r.status,r.nextDate,r.notes]);
+    download('prospectpro-export.csv',[headers,...rows].map(row=>row.map(csvEscape).join(';')).join('\r\n'));
+  }
+  function parseCSV(text){
+    const first=text.split(/\r?\n/,1)[0],delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';
+    const out=[];let row=[],cell='',quoted=false;
+    for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===delimiter&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))out.push(row);row=[];cell=''}else cell+=c}
+    row.push(cell);if(row.some(x=>x.trim()))out.push(row);return out;
+  }
+  function normalize(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+  $('addTop').onclick=$('addList').onclick=()=>openEditor();
+  $('exportTop').onclick=$('exportButton').onclick=exportCSV;
+  $('search').addEventListener('input',renderRows);$('statusFilter').addEventListener('change',renderRows);
+  $('cancelEdit').onclick=()=>show('prospects');
+  $('prospectForm').addEventListener('submit',e=>{
+    e.preventDefault();const id=$('recordId').value,record={id:id||uid()};
+    fields.forEach(f=>record[f]=$(f).value.trim());
+    if(id){const i=records.findIndex(r=>r.id===id);if(i>=0)records[i]=record}else records.push(record);
+    save();show('prospects');
+  });
+  document.addEventListener('click',e=>{
+    const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+    if(edit){const r=records.find(x=>x.id===edit.dataset.edit);if(r)openEditor(r)}
+    if(del){const r=records.find(x=>x.id===del.dataset.delete);if(r&&confirm('Supprimer '+r.company+' ?')){records=records.filter(x=>x.id!==r.id);save()}}
+  });
+  $('csvFile').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      const rows=parseCSV(await file.text());if(rows.length<2)throw Error('Le fichier ne contient pas de lignes de données.');
+      const heads=rows[0].map(normalize);
+      const aliases={company:['entreprise','societe','company','nom','raison_sociale'],contact:['contact','interlocuteur','nom_contact'],email:['email','courriel','mail'],phone:['telephone','tel','phone'],city:['ville','city','localite'],sector:['secteur','activite','sector'],status:['statut','status'],nextDate:['prochainerelance','relance','daterelance','nextdate'],notes:['notes','commentaire','historique']};
+      const index={};for(const [field,names] of Object.entries(aliases))index[field]=heads.findIndex(h=>names.includes(h));
+      if(index.company<0)throw Error('Colonne entreprise / société / company introuvable.');
+      let added=0;
+      rows.slice(1).forEach(row=>{const val=f=>index[f]>=0?(row[index[f]]||'').trim():'';const company=val('company');if(!company)return;records.push({id:uid(),company,contact:val('contact'),email:val('email'),phone:val('phone'),city:val('city'),sector:val('sector'),status:val('status')||'À contacter',nextDate:val('nextDate'),notes:val('notes')});added++});
+      save();$('importMessage').textContent=added+' prospect(s) importé(s).';e.target.value='';
+    }catch(err){$('importMessage').textContent='Import impossible : '+err.message}
+  });
+  $('downloadTemplate').onclick=()=>download('modele-prospectpro.csv','entreprise;contact;email;telephone;ville;secteur;statut;prochaine_relance;notes\r\nExemple SARL;Marie Dupont;contact@example.fr;0102030405;Lyon;Distribution;À contacter;2026-12-15;Premier contact à effectuer');
+  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  render();
+})();
+</script>
+</body>
+</html>
